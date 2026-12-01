@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login - TestForge Shop{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" id="login-form" novalidate>
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ username_value }}" data-testid="login-username">
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" data-testid="login-password">
+    </div>
+    {% if error %}<p class="form-error" id="login-error" data-testid="login-error">{{ error }}</p>{% endif %}
+    <button type="submit" id="login-submit" data-testid="login-submit">Log in</button>
+</form>
+<p>Need an account? <a href="{{ url_for('register') }}" id="link-to-register">Register</a></p>
+<p class="hint">Demo account: <code>testuser</code> / <code>Password123!</code></p>
+{% endblock %}

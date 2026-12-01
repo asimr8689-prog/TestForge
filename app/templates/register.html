@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Register - TestForge Shop{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" id="register-form" novalidate>
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ values.username }}" data-testid="register-username">
+        {% if errors.username %}<p class="field-error" id="error-username" data-testid="error-username">{{ errors.username }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" value="{{ values.email }}" data-testid="register-email">
+        {% if errors.email %}<p class="field-error" id="error-email" data-testid="error-email">{{ errors.email }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" data-testid="register-password">
+        {% if errors.password %}<p class="field-error" id="error-password" data-testid="error-password">{{ errors.password }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="confirm_password">Confirm password</label>
+        <input type="password" id="confirm_password" name="confirm_password" data-testid="register-confirm-password">
+        {% if errors.confirm_password %}<p class="field-error" id="error-confirm-password" data-testid="error-confirm_password">{{ errors.confirm_password }}</p>{% endif %}
+    </div>
+    <button type="submit" id="register-submit" data-testid="register-submit">Create account</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('login') }}" id="link-to-login">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+line-length = 110
+target-version = "py311"
+
+[lint]
+# Core, high-signal rule set for this project: pyflakes, pycodestyle, and
+# import sorting. Deliberately not pulling in opinionated plugin rule
+# families (datetime-tz-awareness, blind-except, etc.) that don't add value
+# for a small demo/test codebase like this one.
+select = ["E", "F", "I", "W"]
+ignore = []
+
+[lint.isort]
+known-first-party = ["app", "pages", "config", "utils", "tests"]

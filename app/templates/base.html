@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TestForge Shop{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('products') }}" id="brand-link">TestForge Shop</a>
+        <nav class="main-nav">
+            <a href="{{ url_for('products') }}" id="nav-products">Products</a>
+            <a href="{{ url_for('cart_view') }}" id="nav-cart">Cart ({{ cart_count }})</a>
+            {% if current_user %}
+                <span class="nav-user" id="nav-username">Hi, {{ current_user }}</span>
+                <a href="{{ url_for('logout') }}" id="nav-logout">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" id="nav-login">Login</a>
+                <a href="{{ url_for('register') }}" id="nav-register">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>TestForge Shop &mdash; demo application for UI automation testing.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

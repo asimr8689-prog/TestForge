@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Cart - TestForge Shop{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if empty_checkout %}
+<p class="form-error" id="empty-checkout-warning" data-testid="empty-checkout-warning">
+    Your cart is empty. Add items before checking out.
+</p>
+{% endif %}
+{% if items %}
+<table class="cart-table" id="cart-table" data-testid="cart-table">
+    <thead>
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr data-testid="cart-row-{{ item.product.id }}">
+            <td>{{ item.product.name }}</td>
+            <td data-testid="cart-price-{{ item.product.id }}">${{ "%.2f"|format(item.product.price) }}</td>
+            <td>
+                <form method="post" action="{{ url_for('cart_update', product_id=item.product.id) }}" class="qty-form">
+                    <input type="number" name="quantity" value="{{ item.qty }}" data-testid="cart-qty-{{ item.product.id }}">
+                    <button type="submit" data-testid="cart-update-{{ item.product.id }}">Update</button>
+                </form>
+            </td>
+            <td data-testid="cart-subtotal-{{ item.product.id }}">${{ "%.2f"|format(item.subtotal) }}</td>
+            <td>
+                <form method="post" action="{{ url_for('cart_remove', product_id=item.product.id) }}">
+                    <button type="submit" data-testid="cart-remove-{{ item.product.id }}">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="cart-total" id="cart-total" data-testid="cart-total">Total: ${{ "%.2f"|format(total) }}</p>
+<a href="{{ url_for('checkout') }}" id="proceed-to-checkout" data-testid="proceed-to-checkout">Proceed to checkout</a>
+{% else %}
+<p id="cart-empty" data-testid="cart-empty">Your cart is empty.</p>
+<a href="{{ url_for('products') }}" id="browse-products">Browse products</a>
+{% endif %}
+{% endblock %}

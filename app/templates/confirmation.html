@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed - TestForge Shop{% endblock %}
+{% block content %}
+<h1 id="confirmation-heading" data-testid="confirmation-heading">Thank you for your order!</h1>
+<p data-testid="confirmation-order-id">Order ID: <strong>{{ order_id }}</strong></p>
+<p data-testid="confirmation-total">Total charged: ${{ "%.2f"|format(total) }}</p>
+<a href="{{ url_for('products') }}" id="continue-shopping" data-testid="continue-shopping">Continue shopping</a>
+{% endblock %}

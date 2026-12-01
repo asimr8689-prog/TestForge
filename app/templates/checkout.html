@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Checkout - TestForge Shop{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<table class="cart-table small" id="checkout-summary" data-testid="checkout-summary">
+    <tbody>
+    {% for item in items %}
+        <tr><td>{{ item.product.name }} x{{ item.qty }}</td><td>${{ "%.2f"|format(item.subtotal) }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p class="cart-total" data-testid="checkout-total">Total: ${{ "%.2f"|format(total) }}</p>
+
+<form method="post" id="checkout-form" novalidate>
+    <div class="form-group">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" value="{{ values.full_name }}" data-testid="checkout-full-name">
+        {% if errors.full_name %}<p class="field-error" data-testid="error-full_name">{{ errors.full_name }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" value="{{ values.address }}" data-testid="checkout-address">
+        {% if errors.address %}<p class="field-error" data-testid="error-address">{{ errors.address }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" value="{{ values.city }}" data-testid="checkout-city">
+        {% if errors.city %}<p class="field-error" data-testid="error-city">{{ errors.city }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="zip_code">ZIP / postal code</label>
+        <input type="text" id="zip_code" name="zip_code" value="{{ values.zip_code }}" data-testid="checkout-zip">
+        {% if errors.zip_code %}<p class="field-error" data-testid="error-zip_code">{{ errors.zip_code }}</p>{% endif %}
+    </div>
+    <div class="form-group">
+        <label for="payment_method">Payment method</label>
+        <select id="payment_method" name="payment_method" data-testid="checkout-payment-method">
+            <option value="card" {% if values.payment_method == "card" %}selected{% endif %}>Card (demo)</option>
+            <option value="cod" {% if values.payment_method == "cod" %}selected{% endif %}>Cash on delivery</option>
+        </select>
+    </div>
+    {% if errors.cart %}<p class="form-error" data-testid="error-cart">{{ errors.cart }}</p>{% endif %}
+    <button type="submit" id="place-order" data-testid="place-order">Place order</button>
+</form>
+{% endblock %}
